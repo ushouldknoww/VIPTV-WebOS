@@ -1,0 +1,16 @@
+{
+  "id": "com.viptv.app",
+  "version": "1.0.0",
+  "vendor": "VIPTV",
+  "type": "web",
+  "main": "index.html",
+  "title": "VIPTV WebOS",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#3b3d41",
+  "iconColor": "#f4efe3",
+  "resolution": "1920x1080",
+  "appDescription": "IPTV player for user-provided playlists",
+  "disableBackHistoryAPI": true,
+  "transparent": false
+}

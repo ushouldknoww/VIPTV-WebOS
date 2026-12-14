@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Test (unit + compatibilità webOS 4)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm i --no-save acorn
+      - run: node tests/core.test.js
+      - run: node tests/compat-check.js
+
+  package:
+    name: Pacchetto IPK
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm i -g @webos-tools/cli
+      - run: ares-package apps/webos/app -o dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VIPTV-WebOS-ipk
+          path: dist/*.ipk

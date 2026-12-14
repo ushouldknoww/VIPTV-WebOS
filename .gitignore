@@ -1,0 +1,6 @@
+*.ipk
+node_modules/
+__pycache__/
+backup-tv/
+.DS_Store
+Thumbs.db
