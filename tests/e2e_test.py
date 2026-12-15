@@ -7,6 +7,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 from playwright.sync_api import sync_playwright
 
+# Windows consoles default to a legacy code page that cannot print '−' or '›'.
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+
 APP = pathlib.Path(__file__).resolve().parents[1] / 'apps' / 'webos' / 'app'
 TMP = tempfile.mkdtemp()
 CLIP = os.path.join(TMP, 'clip.webm')

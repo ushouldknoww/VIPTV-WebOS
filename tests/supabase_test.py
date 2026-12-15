@@ -7,6 +7,11 @@ imitates Supabase (roles anon/authenticated, auth.users, auth.uid() from the JWT
 """
 import os, pathlib, subprocess, sys
 
+# Windows consoles default to a legacy code page that cannot print '−' or '›'.
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DB = 'viptv_test'
 

@@ -12,5 +12,6 @@
   "resolution": "1920x1080",
   "appDescription": "IPTV player for user-provided playlists",
   "disableBackHistoryAPI": true,
-  "transparent": false
+  "transparent": false,
+  "requiredACG": []
 }

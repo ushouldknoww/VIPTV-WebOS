@@ -66,6 +66,8 @@ for (const file of walk(path.join(app, 'css'), '.css')) {
 const info = JSON.parse(fs.readFileSync(path.join(app, 'appinfo.json'), 'utf8'));
 if (info.resolution !== '1920x1080') problems.push('appinfo.json: resolution must be 1920x1080');
 ['id', 'version', 'vendor', 'type', 'main', 'title', 'icon', 'largeIcon'].forEach((k) => { if (!info[k]) problems.push('appinfo.json: missing ' + k); });
+/* LG Content Store: every app declares its Luna API permissions; VIPTV calls none, so an empty list. */
+if (!Array.isArray(info.requiredACG)) problems.push('appinfo.json: requiredACG must be an array (empty if no Luna API is used)');
 /* Single version source: boot.js (Boot.VERSION / Boot.APP_ID) must match appinfo.json. */
 const boot = fs.readFileSync(path.join(app, 'js/boot.js'), 'utf8');
 const bv = /VERSION:\s*'([^']+)'/.exec(boot), bid = /APP_ID:\s*'([^']+)'/.exec(boot);
