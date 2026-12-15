@@ -1,53 +1,53 @@
-# Registro modifiche
+# Changelog
 
-## 1.0 — prima versione di VIPTV WebOS
+## 1.0 — first release of VIPTV WebOS
 
-Per TV LG con webOS 4.0 e successivi (Chromium 53). Funzioni allineate a VIPTV AndroidTV 1.0.
+For LG TVs with webOS 4.0 and later (Chromium 53). Features aligned with VIPTV AndroidTV 1.0.
 
-- **Canali dall'anteprima di TV in diretta (webOS)**: il player a schermo intero apre un suo `<video>` invece di spostare quello dell'anteprima. Spostato nella pagina, Chromium 53 lo metteva in pausa (il canale partiva fermo) e il TV manteneva l'immagine preparata per il riquadro piccolo, sgranata a schermo intero.
-- **Prima configurazione più semplice**: una playlist nuova viene salvata sul TV senza chiedere come conservare le credenziali (la scelta resta in Modifica). Con il Magic Remote, un pulsante premuto mentre si scrive in un campo (es. **Avanti**) funziona alla prima pressione: prima la tastiera del TV si chiudeva, la pagina si spostava e il clic andava perso, lasciando aperto il modulo.
-- **Icona nel menu di webOS 4**: `iconColor` in `appinfo.json` è ora il crema dello sfondo dell'icona (`#f4efe3`) invece del viola `#9b7cf4`, che disegnava un riquadro viola intorno al logo.
-- **Pronta per il LG Content Store**: `appinfo.json` dichiara `"requiredACG": []` (VIPTV non usa API Luna), come richiesto per la pubblicazione; `tests/compat-check.js` lo verifica.
-- **Avvio su webOS 4.x** (Chromium 53, es. LG OLED C8): il Content-Security-Policy ammette anche `file:` accanto a `'self'`. Su quel browser `'self'` non vale per le pagine `file://` delle app installate: script e stili venivano bloccati e restava lo schermo nero. Il codice inline e i contenuti esterni restano bloccati.
-- **Sorgenti**: playlist Xtream Codes e M3U/M3U8, con XMLTV facoltativo. Credenziali salvate sul TV, cifrate con passphrase o solo per la sessione.
-- **Home**: data, ora, meteo facoltativo, scadenza dell'abbonamento, Aggiorna catalogo, Impostazioni.
-- **TV in diretta**: categorie, canali, anteprima video e guida. Dall'anteprima allo schermo intero senza riconnessione. Numero canale e zapping con ritardo di 0,4 s.
-- **Replay** (Xtream, canali con archivio): tasto GIALLO in TV in diretta e scheda programma nella Guida.
-- **Film e Serie**: griglia paginata, ricerca in tutta la sezione dalla terza lettera con la tastiera aperta, scheda film, stagioni ed episodi, episodio successivo automatico.
-- **Modalità spostamento** (ROSSO) per categorie, canali, titoli e preferiti. Viene salvata solo la parte dell'ordine che cambia.
-- **Canali TS in diretta** con mpegts.js (MSE): Xtream `.ts` e canali M3U; formati permessi dall'account rispettati; il modo che funziona viene ricordato. Codec non accettati da MSE (H.265, Dolby) riconosciuti dallo stream: si passa subito all'HLS dello stesso canale; riga Codec nel pannello Info.
-- **Player**: OSD, ripresa dalla posizione salvata, riconnessione automatica, formato immagine, timer di spegnimento, sottotitoli WebVTT/SRT, Stream Health.
-- **Preferiti** (VERDE), **Continua a guardare**, **Guida TV** 8 canali × 3 ore.
-- **Profili familiari** e controllo genitori con PIN: categorie protette o tutti i contenuti.
-- **Interfaccia**:
-  - nove temi (Grafite, Ardesia, Salvia, Moka, Prugna, Nero, Perla, Chiaro, Sabbia) e colore d'accento, Verde acqua predefinito;
-  - logo vettoriale che cambia colore con tema e accento; icone del launcher con il monogramma V verde acqua;
-  - firma «Powered by Pane&Ví» in basso a destra;
-  - moduli: OK passa al campo successivo, un clic del puntatore fuori dal campo chiude la tastiera;
-  - otto lingue, con la lingua del TV al primo avvio;
-  - 1920×1080, compatibile con webOS 4.0 e successivi.
-- **Copie di backup sul TV**, anche cifrate.
-- **Memoria**:
-  - guida XMLTV letta durante il download e limitata ai canali della playlist;
-  - playlist M3U grandi: voci compatte (prefissi degli indirizzi condivisi), limite sulla memoria delle voci e non sulla dimensione del file (predefinito 128 MiB, fino a 256);
-  - playlist M3U in cache IndexedDB;
-  - categorie grandi mostrate senza saturare la cache.
-- **Pagina della serie**: intestazione con locandina, trama, genere, voto e sfondo; stagioni come schede che scorrono in orizzontale; episodi come schede con immagine, durata, trama e avanzamento; anteprime degli episodi cercate in più campi del provider.
-- **Interfaccia del player**: titolo grande, barra di avanzamento con cursore spostabile (Sinistra/Destra, più veloce tenendo premuto, salto al rilascio, INDIETRO annulla), pulsanti rotondi con icona, guida dei canali in un riquadro; 0–9 saltano allo 0–90% di un film.
-- **Prossimo episodio**: riquadro negli ultimi 60–150 secondi di un episodio (Impostazioni › Riproduzione, predefinito 90), mai sui film né sulla diretta.
-- **Continua a guardare**: anteprima a sinistra, prima i film poi le serie (una riga per serie), conferma prima di rimuovere con BLU.
-- **VISTO** in verde accanto alla durata di film ed episodi guardati fino alla fine.
-- **Home**: mosaico di immagini sfocate dietro le tessere Film e Serie.
-- **Film e Serie**: ricerca in alto a sinistra sopra le categorie.
-- **Tasti colorati**: VERDE preferito ovunque, GIALLO Replay in TV in diretta.
-- **Password Xtream** con pulsante per mostrarla; **emoji** nei nomi delle playlist; cursore alla fine del testo nei campi.
-- **Replay**: prima l'archivio in HLS, poi MPEG-TS e `timeshift.php`.
-- **Flussi lenti e 4K**: l'avvio aspetta finché arrivano dati (fino a 2 minuti); video non decodificabile con messaggio dedicato, anche per i canali in diretta (niente riconnessioni infinite).
-- **Versione** nella schermata di benvenuto e nelle Impostazioni; firma «Pane&Vì»; icone del launcher come quelle Android TV.
-- **Sincronizzazione con Supabase** (Impostazioni › Sincronizzazione): Continua a guardare e segni VISTO uguali su tutti i dispositivi con lo stesso account (VIPTV WebOS, VIPTV AndroidTV), per playlist e profilo familiare.
-  - **Configurazione dal TV**: **Collega Supabase** (indirizzo del progetto, anche solo il nome, e chiave pubblica in un solo modulo, verificati prima di salvarli), poi **Accedi** con email e password, con **Crea account** proposto se l'account non esiste. Dopo l'accesso: Account (uscita) e Sincronizza ora. Facoltativo `js/config.js` per avere il progetto già pronto. Script `supabase/viptv_sync.sql`.
-  - **Salvataggi** ogni 30 s di visione e subito a pausa, cambio episodio, uscita dal player e passaggio in background; invio entro pochi secondi, immediato in background.
-  - **Conflitti**: ora del server e unione parte per parte sul server; una posizione vecchia arrivata in ritardo non sovrascrive quella giusta.
-  - **Senza rete** l'app usa la cronologia locale e invia le modifiche al ritorno della connessione.
-- **Magic Remote**: clic sulla barra di avanzamento per saltare; rotella sulle stagioni; frecce ai lati degli episodi cliccabili.
-- Restano specifici di webOS: mpegts.js per i canali TS, tasti e puntatore Magic Remote, uscita con il tasto INDIETRO di webOS, OK nei moduli che passa al campo successivo.
+- **Channels from the Live TV preview (webOS)**: the full-screen player opens its own `<video>` instead of moving the preview's one. When it was moved in the page, Chromium 53 paused it (the channel started frozen) and the TV kept the picture prepared for the small box, blurry at full screen.
+- **Simpler first setup**: a new playlist is saved on the TV without asking how to keep the credentials (the choice stays in Edit). With the Magic Remote, a button pressed while typing in a field (e.g. **Next**) works on the first press: before, the TV keyboard closed, the page moved and the click was lost, leaving the form open.
+- **Icon in the webOS 4 menu**: `iconColor` in `appinfo.json` is now the cream of the icon background (`#f4efe3`) instead of the purple `#9b7cf4`, which drew a purple frame around the logo.
+- **Ready for the LG Content Store**: `appinfo.json` declares `"requiredACG": []` (VIPTV uses no Luna API), as required for publication; `tests/compat-check.js` checks it.
+- **Start-up on webOS 4.x** (Chromium 53, e.g. LG OLED C8): the Content-Security-Policy also allows `file:` next to `'self'`. On that browser `'self'` does not cover the `file://` pages of installed apps: scripts and styles were blocked and the screen stayed black. Inline code and external content are still blocked.
+- **Sources**: Xtream Codes and M3U/M3U8 playlists, with optional XMLTV. Credentials saved on the TV, encrypted with a passphrase, or kept for the session only.
+- **Home**: date, time, optional weather, subscription expiry, Refresh catalog, Settings.
+- **Live TV**: categories, channels, video preview and guide. From the preview to full screen without reconnecting. Channel number and zapping with a 0.4 s delay.
+- **Replay** (Xtream, channels with an archive): YELLOW key in Live TV and programme card in the Guide.
+- **Movies and Series**: paged grid, search across the whole section from the third letter with the keyboard open, movie details, seasons and episodes, automatic next episode.
+- **Move mode** (RED) for categories, channels, titles and favorites. Only the part of the order that changes is saved.
+- **Live TS channels** with mpegts.js (MSE): Xtream `.ts` and M3U channels; the formats allowed by the account are respected; the way that works is remembered. Codecs that MSE refuses (H.265, Dolby) are detected from the stream: the app switches at once to the HLS of the same channel; Codec row in the Info panel.
+- **Player**: OSD, resume from the saved position, automatic reconnection, picture format, sleep timer, WebVTT/SRT subtitles, Stream Health.
+- **Favorites** (GREEN), **Continue watching**, **TV guide** with 8 channels × 3 hours.
+- **Family profiles** and parental control with a PIN: protected categories or all content.
+- **Interface**:
+  - nine themes (Graphite, Slate, Sage, Mocha, Plum, Black, Pearl, Light, Sand) and an accent colour, Teal by default;
+  - vector logo that changes colour with the theme and accent; launcher icons with the teal V monogram;
+  - “Powered by Pane&Ví” signature at the bottom right;
+  - forms: OK moves to the next field, a pointer click outside the field closes the keyboard;
+  - eight languages, starting with the TV's language on first launch;
+  - 1920×1080, compatible with webOS 4.0 and later.
+- **Backup copies on the TV**, encrypted too.
+- **Memory**:
+  - XMLTV guide parsed while it downloads and limited to the playlist's channels;
+  - large M3U playlists: compact entries (shared address prefixes), limit on the memory of the entries rather than on the file size (128 MiB by default, up to 256);
+  - M3U playlists cached in IndexedDB;
+  - large categories shown without filling the cache.
+- **Series page**: header with poster, plot, genre, rating and backdrop; seasons as tabs that scroll horizontally; episodes as cards with image, duration, plot and progress; episode thumbnails looked up in several provider fields.
+- **Player interface**: large title, progress bar with a movable cursor (Left/Right, faster when held, jump on release, BACK cancels), round buttons with icons, channel guide in a panel; 0–9 jump to 0–90% of a movie.
+- **Up next**: card in the last 60–150 seconds of an episode (Settings › Playback, 90 by default), never on movies or live TV.
+- **Continue watching**: preview on the left, movies first and then series (one row per series), confirmation before removing with BLUE.
+- **WATCHED** in green next to the duration of movies and episodes watched to the end.
+- **Home**: mosaic of blurred images behind the Movies and Series tiles.
+- **Movies and Series**: search at the top left, above the categories.
+- **Coloured keys**: GREEN for favorites everywhere, YELLOW for Replay in Live TV.
+- **Xtream password** with a button to show it; **emoji** in playlist names; cursor at the end of the text in fields.
+- **Replay**: the archive in HLS first, then MPEG-TS and `timeshift.php`.
+- **Slow and 4K streams**: start-up waits until data arrives (up to 2 minutes); video that cannot be decoded gets its own message, live channels included (no endless reconnections).
+- **Version** on the welcome screen and in Settings; “Pane&Vì” signature; launcher icons like the Android TV ones.
+- **Sync with Supabase** (Settings › Synchronisation): Continue watching and WATCHED marks are the same on every device with the same account (VIPTV WebOS, VIPTV AndroidTV), per playlist and family profile.
+  - **Setup from the TV**: **Connect Supabase** (project address, even just its name, and publishable key in a single form, checked before they are saved), then **Sign in** with email and password, with **Create account** offered if the account does not exist. After signing in: Account (sign out) and Sync now. Optional `js/config.js` to have the project ready. Script `supabase/viptv_sync.sql`.
+  - **Saving** every 30 s of viewing and at once on pause, episode change, leaving the player and going to the background; sent within a few seconds, immediately in the background.
+  - **Conflicts**: server time and part-by-part merge on the server; an old position that arrives late does not overwrite the right one.
+  - **Offline**, the app uses the local history and sends the changes when the connection comes back.
+- **Magic Remote**: click on the progress bar to jump; wheel on the seasons; clickable arrows beside the episodes.
+- Specific to webOS: mpegts.js for TS channels, Magic Remote keys and pointer, exit with the webOS BACK key, OK in forms moving to the next field.

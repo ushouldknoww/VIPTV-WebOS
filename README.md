@@ -1,153 +1,153 @@
 <p align="center">
-  <img src="apps/webos/app/largeIcon.png" width="110" alt="Icona di VIPTV">
+  <img src="apps/webos/app/largeIcon.png" width="110" alt="VIPTV icon">
 </p>
 
 <h1 align="center">VIPTV WebOS</h1>
 
 <p align="center">
-  Player IPTV per <b>TV LG webOS 4.0 e successivi</b>, pensato per il telecomando.<br>
-  Playlist <b>Xtream Codes</b> e <b>M3U/M3U8</b>, guida TV, Replay, film e serie con «Continua a guardare».
+  IPTV player for <b>LG webOS 4.0 TVs and later</b>, designed for the remote control.<br>
+  <b>Xtream Codes</b> and <b>M3U/M3U8</b> playlists, TV guide, Replay, movies and series with “Continue watching”.
 </p>
 
 <p align="center">
-  <img alt="Versione 1.0" src="https://img.shields.io/badge/versione-1.0-1fb5a3">
+  <img alt="Version 1.0" src="https://img.shields.io/badge/version-1.0-1fb5a3">
   <img alt="webOS 4.0+" src="https://img.shields.io/badge/webOS-4.0%2B-3b3d41">
   <img alt="JavaScript ES5" src="https://img.shields.io/badge/JavaScript-ES5%20%C2%B7%20Chromium%2053-f4efe3">
-  <img alt="Lingue" src="https://img.shields.io/badge/lingue-8-6a4c93">
-  <a href="LICENSE"><img alt="Licenza MIT" src="https://img.shields.io/badge/licenza-MIT-2ea44f"></a>
+  <img alt="Languages" src="https://img.shields.io/badge/languages-8-6a4c93">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/home.jpg" alt="Schermata Home" width="100%">
+  <img src="docs/screenshots/home.jpg" alt="Home screen" width="100%">
 </p>
 
 > [!IMPORTANT]
-> VIPTV **non fornisce canali, liste né abbonamenti**. È solo un lettore: usalo con sorgenti e contenuti che hai il diritto di vedere.
+> VIPTV **does not provide channels, playlists or subscriptions**. It is only a player: use it with sources and content you have the right to watch.
 
-## Screenshot
+## Screenshots
 
-| TV in diretta | Guida TV |
+| Live TV | TV guide |
 |---|---|
-| ![TV in diretta: categorie, canali, anteprima e programmi](docs/screenshots/live.jpg) | ![Guida TV](docs/screenshots/guide.jpg) |
-| **Film** | **Scheda del film** |
-| ![Griglia dei film](docs/screenshots/movies.jpg) | ![Scheda di un film](docs/screenshots/movie-detail.jpg) |
-| **Serie** | **Pagina della serie** |
-| ![Griglia delle serie](docs/screenshots/series.jpg) | ![Pagina della serie con stagioni ed episodi](docs/screenshots/series-detail.jpg) |
-| **Player: canale in diretta** | **Player: film** |
-| ![Player di un canale con guida in onda / a seguire](docs/screenshots/player-live.jpg) | ![Player di un film](docs/screenshots/player-vod.jpg) |
-| **Primo avvio** | **Impostazioni** |
-| ![Schermata di benvenuto](docs/screenshots/welcome.jpg) | ![Impostazioni](docs/screenshots/settings.jpg) |
+| ![Live TV: categories, channels, preview and programmes](docs/screenshots/live.jpg) | ![TV guide](docs/screenshots/guide.jpg) |
+| **Movies** | **Movie details** |
+| ![Movie grid](docs/screenshots/movies.jpg) | ![Movie details page](docs/screenshots/movie-detail.jpg) |
+| **Series** | **Series page** |
+| ![Series grid](docs/screenshots/series.jpg) | ![Series page with seasons and episodes](docs/screenshots/series-detail.jpg) |
+| **Player: live channel** | **Player: movie** |
+| ![Player of a channel with the now / next guide](docs/screenshots/player-live.jpg) | ![Player of a movie](docs/screenshots/player-vod.jpg) |
+| **First launch** | **Settings** |
+| ![Welcome screen](docs/screenshots/welcome.jpg) | ![Settings](docs/screenshots/settings.jpg) |
 
-**Temi e colori d'accento** (nove temi, otto accenti, scelti in modo indipendente):
+**Themes and accent colours** (nine themes and eight accents, chosen independently):
 
-![Quattro combinazioni di tema e accento](docs/screenshots/themes.jpg)
+![Four combinations of theme and accent](docs/screenshots/themes.jpg)
 
-<sub>Canali, programmi, titoli e immagini degli screenshot sono inventati e generati per la documentazione.</sub>
+<sub>The channels, programmes, titles and images in the screenshots are made up and generated for the documentation. The interface is shown in Italian; the app speaks eight languages.</sub>
 
-## Funzioni principali
+## Main features
 
-- **Home a tessere**: TV in diretta, Film, Serie TV, Continua a guardare, Guida TV; data, ora, meteo facoltativo e scadenza dell'abbonamento.
-- **TV in diretta** su tre colonne: categorie, canali, anteprima video con guida «in onda / a seguire». Zapping con CH± e numero del canale.
-- **Guida TV** (EPG) da Xtream o XMLTV, letta in streaming anche per file molto grandi; scheda del programma con «Guarda in replay».
-- **Replay** (catch-up Xtream) per i canali con archivio.
-- **Film e serie** con ricerca in tutta la sezione, pagina della serie con stagioni ed episodi, «Riprendi da…», episodio successivo automatico, segni **VISTO**.
-- **Preferiti** e **ordine personalizzato** di categorie, canali e titoli con i tasti colorati.
-- **Player** con tracce audio, sottotitoli (anche SRT/WebVTT esterni), formato immagine, timer di spegnimento, riconnessione automatica; MPEG-TS tramite mpegts.js e HLS nativo.
-- **Profili familiari**, **controllo genitori** con PIN, **credenziali cifrate** (AES-256-GCM) facoltative, backup sul TV.
-- **Sincronizzazione** facoltativa di «Continua a guardare» e VISTO tra più TV (anche con VIPTV AndroidTV) tramite un proprio progetto **Supabase**.
-- **8 lingue**: italiano, inglese, spagnolo, tedesco, francese, olandese, arabo, albanese.
-- Nessuna pubblicità, nessuna telemetria, nessun servizio cloud obbligatorio.
+- **Tiled home screen**: Live TV, Movies, Series, Continue watching, TV guide; date, time, optional weather and subscription expiry.
+- **Live TV** in three columns: categories, channels, video preview with the “now / next” guide. Zapping with CH± and the channel number.
+- **TV guide** (EPG) from Xtream or XMLTV, streamed while it downloads, even for very large files; programme card with “Watch replay”.
+- **Replay** (Xtream catch-up) for channels with an archive.
+- **Movies and series** with search across the whole section, a series page with seasons and episodes, “Resume from…”, automatic next episode and **WATCHED** marks.
+- **Favorites** and a **custom order** of categories, channels and titles with the coloured keys.
+- **Player** with audio tracks, subtitles (including external SRT/WebVTT), picture format, sleep timer and automatic reconnection; MPEG-TS through mpegts.js and native HLS.
+- **Family profiles**, **parental control** with a PIN, optional **encrypted credentials** (AES-256-GCM), backups on the TV.
+- Optional **sync** of “Continue watching” and WATCHED marks between several TVs (VIPTV AndroidTV included) through your own **Supabase** project.
+- **8 languages**: Italian, English, Spanish, German, French, Dutch, Arabic and Albanian.
+- No ads, no telemetry, no required cloud service.
 
-## Compatibilità
+## Compatibility
 
 | | |
 |---|---|
-| Sistema | webOS **4.0** (TV 2018) e successivi. Provato su un TV webOS 6; avvio verificato su LG OLED55C8PLA (webOS 4.4). |
-| Motore | Chromium 53: tutto il JavaScript è ES5 e il CSS evita le funzioni più recenti. `tests/compat-check.js` lo verifica. |
-| Risoluzione | Interfaccia a 1920×1080 (il massimo per le app web LG); il video usa il decoder hardware, fino al 4K. |
+| System | webOS **4.0** (2018 TVs) and later. Tested on a webOS 6 TV; start-up verified on an LG OLED55C8PLA (webOS 4.4). |
+| Engine | Chromium 53: all the JavaScript is ES5 and the CSS avoids newer features. `tests/compat-check.js` checks this. |
+| Resolution | 1920×1080 interface (the maximum for LG web apps); video uses the hardware decoder, up to 4K. |
 
-## Installazione sul TV
+## Installing on the TV
 
-Serve la **Developer Mode** attiva sul TV (app «Developer Mode» dal LG Content Store) e la [CLI di webOS](https://webostv.developer.lge.com/develop/tools/cli-installation):
+You need **Developer Mode** enabled on the TV (the “Developer Mode” app from the LG Content Store) and the [webOS CLI](https://webostv.developer.lge.com/develop/tools/cli-installation):
 
 ```sh
 npm install -g @webos-tools/cli
-ares-setup-device                        # aggiungi il TV (IP e passphrase della Developer Mode)
+ares-setup-device                        # add the TV (IP address and Developer Mode passphrase)
 
-ares-package apps/webos/app -o dist      # crea dist/com.viptv.app_1.0.0_all.ipk
-ares-install -d NOME_TV dist/com.viptv.app_1.0.0_all.ipk
-ares-launch  -d NOME_TV com.viptv.app
+ares-package apps/webos/app -o dist      # builds dist/com.viptv.app_1.0.0_all.ipk
+ares-install -d TV_NAME dist/com.viptv.app_1.0.0_all.ipk
+ares-launch  -d TV_NAME com.viptv.app
 ```
 
-Il pacchetto IPK viene creato anche automaticamente da GitHub Actions a ogni push (scheda **Actions** › ultima esecuzione › *Artifacts*).
+A ready-made IPK is attached to each [release](https://github.com/ushouldknoww/VIPTV-WebOS/releases). GitHub Actions also builds the IPK on every push (**Actions** tab › latest run › *Artifacts*).
 
-## Telecomando
+## Remote control
 
-| Tasto | Funzione |
+| Key | Action |
 |---|---|
-| Frecce, OK, INDIETRO | Navigazione |
-| 🔴 ROSSO | Sposta categoria, canale o titolo (frecce per muovere, OK per confermare) |
-| 🟢 VERDE | Aggiungi / togli dai preferiti |
-| 🟡 GIALLO | Replay del canale selezionato |
-| 🔵 BLU | Rimuovi da «Continua a guardare» |
-| CH+ / CH− | Pagina successiva/precedente; nel player, canale successivo/precedente |
-| 0–9 | Numero del canale; nel player di un film, salto allo 0–90% |
+| Arrows, OK, BACK | Navigation |
+| 🔴 RED | Move a category, channel or title (arrows to move, OK to confirm) |
+| 🟢 GREEN | Add to / remove from favorites |
+| 🟡 YELLOW | Replay of the selected channel |
+| 🔵 BLUE | Remove from “Continue watching” |
+| CH+ / CH− | Next/previous page; in the player, next/previous channel |
+| 0–9 | Channel number; in a movie's player, jump to 0–90% |
 
-L'elenco completo, insieme al puntatore Magic Remote, è nella [guida dettagliata](docs/GUIDA.md#telecomando).
+The full list, including the Magic Remote pointer, is in the [detailed guide](docs/GUIDA.md#telecomando) (in Italian).
 
-## Sincronizzazione tra dispositivi (facoltativa)
+## Sync between devices (optional)
 
-1. Crea un progetto gratuito su [Supabase](https://supabase.com) ed esegui [`supabase/viptv_sync.sql`](supabase/viptv_sync.sql) nello SQL Editor.
-2. Sul TV: **Impostazioni › Sincronizzazione › Collega Supabase**, con indirizzo del progetto e chiave *publishable* (mai la *secret*).
-3. Accedi con email e password; ripeti sugli altri TV con lo stesso account.
+1. Create a free project on [Supabase](https://supabase.com) and run [`supabase/viptv_sync.sql`](supabase/viptv_sync.sql) in the SQL Editor.
+2. On the TV: **Settings › Synchronisation › Connect Supabase**, with the project address and the *publishable* key (never the *secret* one).
+3. Sign in with email and password; repeat on the other TVs with the same account.
 
-Sul server finisce solo un hash della playlist: indirizzo e credenziali del provider restano sul TV. Dettagli nella [guida](docs/GUIDA.md#sincronizzazione-tra-dispositivi-supabase).
+Only a hash of the playlist reaches the server: the provider's address and credentials stay on the TV. Details in the [guide](docs/GUIDA.md#sincronizzazione-tra-dispositivi-supabase) (in Italian).
 
-## Struttura del progetto
+## Project structure
 
 ```
-apps/webos/app/        l'app webOS (appinfo.json, index.html, css/, js/, img/, fonts/)
-  js/api.js            client Xtream e M3U, parser M3U incrementale, Replay
-  js/guide.js          parser XMLTV incrementale ed EPG
-  js/player.js         motore di riproduzione (formati, riconnessione, statistiche)
-  js/store.js          persistenza, credenziali cifrate, backup
-  js/sync.js           sincronizzazione Supabase
-  js/views/            schermate (home, live, catalog, series, guide, settings, …)
-  js/lang/             traduzioni
-  js/vendor/           mpegts.js (build ES5)
-supabase/              script SQL per la sincronizzazione
-tests/                 test unitari, di compatibilità ed end-to-end
-tools/mpegts/          script per ricostruire mpegts.js in ES5
-docs/                  guida completa e screenshot
+apps/webos/app/        the webOS app (appinfo.json, index.html, css/, js/, img/, fonts/)
+  js/api.js            Xtream and M3U client, incremental M3U parser, Replay
+  js/guide.js          incremental XMLTV parser and EPG
+  js/player.js         playback engine (formats, reconnection, statistics)
+  js/store.js          storage, encrypted credentials, backups
+  js/sync.js           Supabase sync
+  js/views/            screens (home, live, catalog, series, guide, settings, …)
+  js/lang/             translations
+  js/vendor/           mpegts.js (ES5 build)
+supabase/              SQL script for the sync
+tests/                 unit, compatibility and end-to-end tests
+tools/mpegts/          scripts to rebuild mpegts.js as ES5
+docs/                  full guide and screenshots
 ```
 
-## Test
+## Tests
 
 ```sh
 npm i --no-save acorn
-node tests/core.test.js          # 50 test unitari
-node tests/compat-check.js       # compatibilità webOS 4 / Chromium 53
+node tests/core.test.js          # 50 unit tests
+node tests/compat-check.js       # webOS 4 / Chromium 53 compatibility
 pip install -r tests/requirements.txt && playwright install chromium
-python tests/e2e_test.py         # 31 controlli end-to-end con telecomando simulato (richiede ffmpeg)
-python tests/ui_test.py          # 18 controlli dell'interfaccia
-python tests/supabase_test.py    # 9 controlli dello script SQL su PostgreSQL
+python tests/e2e_test.py         # 31 end-to-end checks with a simulated remote (needs ffmpeg)
+python tests/ui_test.py          # 18 interface checks
+python tests/supabase_test.py    # 9 checks of the SQL script on PostgreSQL
 ```
 
-Gli esiti sono in [`TEST_REPORT.md`](TEST_REPORT.md); le novità in [`CHANGELOG.md`](CHANGELOG.md).
+The results are in [`TEST_REPORT.md`](TEST_REPORT.md) and the changes in [`CHANGELOG.md`](CHANGELOG.md).
 
-## Documentazione
+## Documentation
 
-La [**guida completa**](docs/GUIDA.md) descrive ogni funzione: primo avvio, telecomando, player, EPG, sicurezza e privacy, sincronizzazione, backup e struttura dei file.
+The [**full guide**](docs/GUIDA.md) (in Italian) describes every feature: first launch, remote control, player, EPG, security and privacy, sync, backups and file structure.
 
-## Componenti di terze parti
+## Third-party components
 
-- [mpegts.js](https://github.com/xqq/mpegts.js) 1.8.2, licenza Apache 2.0 ([`LICENSE-mpegts.txt`](apps/webos/app/js/vendor/LICENSE-mpegts.txt)), ricompilato in ES5.
-- Font **Crimson Text**, SIL Open Font License ([`OFL-CrimsonText.txt`](apps/webos/app/fonts/OFL-CrimsonText.txt)).
+- [mpegts.js](https://github.com/xqq/mpegts.js) 1.8.2, Apache 2.0 license ([`LICENSE-mpegts.txt`](apps/webos/app/js/vendor/LICENSE-mpegts.txt)), rebuilt as ES5.
+- **Crimson Text** font, SIL Open Font License ([`OFL-CrimsonText.txt`](apps/webos/app/fonts/OFL-CrimsonText.txt)).
 
-## Licenza
+## License
 
-Rilasciato con licenza [MIT](LICENSE). I componenti di terze parti, cioè mpegts.js (Apache 2.0) e il font Crimson Text (SIL OFL), mantengono le loro licenze.
+Released under the [MIT](LICENSE) license. The third-party components, mpegts.js (Apache 2.0) and the Crimson Text font (SIL OFL), keep their own licenses.
 
 ---
 
-<p align="center"><sub>VIPTV WebOS 1.0 · <i>Powered by Pane&amp;Vì</i> · esiste anche <b>VIPTV AndroidTV</b>, con la stessa interfaccia</sub></p>
+<p align="center"><sub>VIPTV WebOS 1.0 · <i>Powered by Pane&amp;Vì</i> · also available: <b>VIPTV AndroidTV</b>, with the same interface</sub></p>

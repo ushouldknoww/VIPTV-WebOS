@@ -1,78 +1,78 @@
-# VIPTV WebOS 1.0 — rapporto di collaudo
+# VIPTV WebOS 1.0 — test report
 
-App ID `com.viptv.app`, versione 1.0 (`1.0.0`), risoluzione dichiarata 1920×1080.
+App ID `com.viptv.app`, version 1.0 (`1.0.0`), declared resolution 1920×1080.
 
-## Esito
+## Results
 
-| Suite | Comando | Esito |
+| Suite | Command | Result |
 |---|---|---|
-| Sintassi | `node --check` su ogni file JS | PASS |
-| Compatibilità webOS 4.0 (Chromium 53) | `node tests/compat-check.js` | PASS: parsing ES5 rigoroso (acorn), Content-Security-Policy con `file:` accanto a `'self'` (altrimenti schermo nero su webOS 4), `iconColor` uguale allo sfondo dell'icona (niente riquadro colorato nel menu di webOS 4), nessuna API/proprietà CSS successiva a Chromium 53, versione di `boot.js` uguale a `appinfo.json` |
-| Unità | `node tests/core.test.js` | 50/50 PASS |
-| End-to-end | `python tests/e2e_test.py` | 31/31 PASS: Chromium headless, telecomando simulato, server Xtream/M3U/XMLTV finto, riproduzione reale di un clip WebM |
-| Interfaccia | `python tests/ui_test.py` | 18/18 PASS: `<video>` pilotato dal test (durata e posizione), server Xtream finto con serie da 2 e 12 stagioni |
-| Database | `python tests/supabase_test.py` | 9/9 PASS: `supabase/viptv_sync.sql` su PostgreSQL 16 con ruoli e `auth.uid()` come in Supabase |
+| Syntax | `node --check` on every JS file | PASS |
+| webOS 4.0 compatibility (Chromium 53) | `node tests/compat-check.js` | PASS: strict ES5 parsing (acorn), Content-Security-Policy with `file:` next to `'self'` (otherwise a black screen on webOS 4), `iconColor` equal to the icon background (no coloured frame in the webOS 4 menu), `requiredACG` declared for the LG Content Store, no API or CSS property newer than Chromium 53, `boot.js` version equal to `appinfo.json` |
+| Unit | `node tests/core.test.js` | 50/50 PASS |
+| End-to-end | `python tests/e2e_test.py` | 31/31 PASS: headless Chromium, simulated remote control, fake Xtream/M3U/XMLTV server, real playback of a WebM clip |
+| Interface | `python tests/ui_test.py` | 18/18 PASS: `<video>` driven by the test (duration and playhead), fake Xtream server with series of 2 and 12 seasons |
+| Database | `python tests/supabase_test.py` | 9/9 PASS: `supabase/viptv_sync.sql` on PostgreSQL 16 with roles and `auth.uid()` as in Supabase |
 
-## Cosa coprono i test
+## What the tests cover
 
-- **Sincronizzazione (Supabase)**:
-  - unione delle cronologie parte per parte (voce, posizione, VISTO, rimozione, cancellazione), indipendente dall'ordine e ripetibile;
-  - progetto dalle Impostazioni (indirizzo abbreviato accettato, solo https, verifica di chiave e script prima del salvataggio) o da `config.js`, campi delle versioni precedenti scartati; accesso e token del dispositivo, ore sull'orologio del server (scarto di 100 s nel test unitario, 50 s nell'end-to-end), posizione vecchia arrivata in ritardo che non sovrascrive quella nuova, scaricamento incrementale, secondo dispositivo con lo stesso account, coda delle modifiche senza rete, uscita con revoca del solo token di quel dispositivo;
-  - nel browser: senza progetto solo **Collega Supabase** (un modulo, chiave mancante o errata rifiutata, poi l'accesso si apre da solo); con il progetto **Accedi** e **Progetto Supabase**; password errata → **Crea account** / **Riprova** (l'email resta); dopo l'accesso solo **Account** e **Sincronizza ora**; invio entro pochi secondi dopo una pausa; uscita con conferma; account nuovo creato dall'accesso;
-  - script SQL su PostgreSQL 16: posizione vecchia rifiutata, ora futura troncata, VISTO unito senza perdere il titolo, secondo TV con lo stesso account, dispositivo revocato rifiutato, accesso diretto alle tabelle negato, registrazione solo dopo l'accesso, canali in diretta non accettati, funzioni di collegamento della versione precedente rimosse. Verificato anche l'aggiornamento da uno script precedente già eseguito (tabelle e dati restano).
+- **Sync (Supabase)**:
+  - part-by-part merge of the histories (item, position, WATCHED, removal, clearing), independent of the order and repeatable;
+  - project from Settings (short address accepted, https only, key and script checked before saving) or from `config.js`, fields of earlier versions discarded; sign-in and device token, times on the server clock (100 s offset in the unit test, 50 s in the end-to-end test), an old position arriving late does not overwrite the new one, incremental download, second device with the same account, queue of changes while offline, sign-out revoking only that device's token;
+  - in the browser: without a project, only **Connect Supabase** (one form, missing or wrong key refused, then the sign-in opens by itself); with the project, **Sign in** and **Supabase project**; wrong password → **Create account** / **Try again** (the email stays); after signing in, only **Account** and **Sync now**; sent within a few seconds after a pause; sign-out with confirmation; new account created from the sign-in;
+  - SQL script on PostgreSQL 16: old position refused, future time clamped, WATCHED merged without losing the title, second TV with the same account, revoked device refused, direct access to the tables denied, registration only after signing in, live channels not accepted, linking functions of the earlier version removed. Upgrading from an earlier script that was already run is also verified (tables and data are kept).
 
-- **Funzioni allineate a VIPTV AndroidTV 1.0**: mosaico della Home; occhio della password; ricerca sopra le categorie; pagina della serie (intestazione, schede delle stagioni anche con 12 stagioni, schede degli episodi); barra di avanzamento con cursore (salto al rilascio, INDIETRO annulla); film e canale non decodificabili con messaggio e senza tentativi infiniti; prossimo episodio (90 s e 150 s, sopra la barra con i comandi aperti, mai su film, saghe e diretta); Continua a guardare (anteprima, film poi serie, conferma con BLU); VISTO su episodi e film; rotella del Magic Remote sulle stagioni e frecce degli episodi cliccabili; preferiti e cronologia «visti» nel backup.
+- **Features aligned with VIPTV AndroidTV 1.0**: Home mosaic; password eye button; search above the categories; series page (header, season tabs even with 12 seasons, episode cards); progress bar with a cursor (jump on release, BACK cancels); movie and channel that cannot be decoded, with a message and no endless retries; Up next (90 s and 150 s, above the bar when the controls are open, never on movies, sagas or live TV); Continue watching (preview, movies then series, confirmation with BLUE); WATCHED on episodes and movies; Magic Remote wheel on the seasons and clickable episode arrows; favorites and "watched" history in the backup.
 
-- **Sorgenti**: parser M3U incrementale (`#EXTGRP` prima o dopo `#EXTINF`, voci senza gruppo localizzate), voci compatte con prefissi degli indirizzi condivisi e ripristino dalla cache, limite sulla memoria delle voci, client Xtream, righe ridotte ai campi usati, account scaduti o disattivati.
-- **Rete**: coda delle richieste, limiti, redirect, indirizzo malformato distinto dalla regola HTTPS, pagine d'errore mai passate al parser.
-- **Memoria e dati**:
-  - credenziali (salvate, cifrate, solo sessione);
-  - backup cifrati e in chiaro, validazione rigorosa;
-  - copie sul TV;
-  - cache delle categorie (le categorie grandi si aprono senza entrare in cache);
-  - cache M3U solo con credenziali salvate.
-- **Guida XMLTV**: solo i canali della playlist, descrizioni troncate, nessun nuovo download per 15 minuti dopo un errore.
-- **Avvio con provider giù**: tentativi ripetuti con stato visibile, tentativo immediato all'evento `online`.
-- **Aggiorna catalogo**: la playlist M3U viene riscaricata.
-- **Numero canale**: solo numero proprio, anche in altre categorie.
-- **Modifica playlist**: il profilo resta lo stesso.
-- **Ricerca in Film**: risultati da tutte le categorie dalla terza lettera, tutte le parole cercate, il campo resta selezionato (tastiera aperta), OK porta al primo risultato.
-- **Moduli**: OK passa al campo successivo e, dopo l'ultimo, al pulsante principale; un clic fuori dal riquadro lascia il campo. Barra in alto di Playlist con la sola Home.
-- **Modalità spostamento** e **ordine compatto**: anche su permutazioni casuali.
+- **Sources**: incremental M3U parser (`#EXTGRP` before or after `#EXTINF`, entries without a group localized), compact entries with shared address prefixes and restore from the cache, limit on the memory of the entries, Xtream client, rows reduced to the fields used, expired or disabled accounts.
+- **Network**: request queue, limits, redirects, malformed address told apart from the HTTPS rule, error pages never passed to the parser.
+- **Memory and data**:
+  - credentials (saved, encrypted, session only);
+  - encrypted and plain backups, strict validation;
+  - copies on the TV;
+  - category cache (large categories open without entering the cache);
+  - M3U cache only with saved credentials.
+- **XMLTV guide**: only the playlist's channels, truncated descriptions, no new download for 15 minutes after an error.
+- **Start-up with the provider down**: repeated attempts with a visible state, immediate attempt on the `online` event.
+- **Refresh catalog**: the M3U playlist is downloaded again.
+- **Channel number**: only the channel's own number, also in other categories.
+- **Editing a playlist**: the profile stays the same.
+- **Search in Movies**: results from all categories from the third letter, every word searched, the field stays selected (keyboard open), OK goes to the first result.
+- **Forms**: OK moves to the next field and, after the last one, to the main button; a click outside the box leaves the field. Playlists top bar with Home only.
+- **Move mode** and **compact order**: also on random permutations.
 - **Replay**:
-  - finestra d'archivio;
-  - URL `timeshift` nell'ora del server;
-  - tasto VERDE e scheda programma nella Guida.
-- **Canali TS in diretta**: uno stream MPEG-TS H.264/AAC inviato in tempo reale senza lunghezza (come `/live/…/N.ts` di Xtream). Con `video.src` Chromium resta in «Connessione…», lo stesso sintomo visto sul TV; con mpegts.js il video parte (320×180, sorgente `blob:`). HLS rifiutato → TS con MSE; il modo che ha funzionato viene provato per primo; formati permessi dall'account (`allowed_output_formats`); classificazione delle voci M3U e HLS ricavato dalle voci in formato Xtream. Canale H.265: il codec rifiutato da MSE viene riconosciuto subito (messaggio di `addSourceBuffer` o informazioni dello stream), si passa agli altri modi e alla fine compare un messaggio con il codec invece di riprovare all'infinito.
+  - archive window;
+  - `timeshift` URL in server time;
+  - GREEN key and programme card in the Guide.
+- **Live TS channels**: an H.264/AAC MPEG-TS stream sent in real time without a length (like Xtream's `/live/…/N.ts`). With `video.src`, Chromium stays on “Connecting…”, the same symptom seen on the TV; with mpegts.js the video starts (320×180, `blob:` source). HLS refused → TS through MSE; the way that worked is tried first; formats allowed by the account (`allowed_output_formats`); classification of M3U entries and HLS derived from entries in Xtream format. H.265 channel: the codec refused by MSE is detected at once (`addSourceBuffer` message or stream information), the other ways are tried and in the end a message with the codec appears instead of retrying for ever.
 - **Player**:
-  - anteprima presa dal player senza riconnessione;
-  - zapping, numero canale;
-  - formato immagine, timer di spegnimento, SRT → WebVTT;
-  - riconnessione e ripresa.
-- **Interfaccia**: benvenuto e lingue, controllo genitori, nove temi e accento (Verde acqua predefinito), firma «Powered by Pane&Ví» (font incorporato caricato, in basso a destra, mai coperta dai suggerimenti dei tasti), logo che cambia colore con tema e accento, focus mai perso, scala per altre finestre, ripristino completo, nessun errore JavaScript.
+  - preview taken over by the player without reconnecting;
+  - zapping, channel number;
+  - picture format, sleep timer, SRT → WebVTT;
+  - reconnection and resume.
+- **Interface**: welcome screen and languages, parental control, nine themes and accent (Teal by default), “Powered by Pane&Ví” signature (embedded font loaded, at the bottom right, never covered by the key hints), logo that changes colour with the theme and accent, focus never lost, scaling for other window sizes, full reset, no JavaScript errors.
 
-## Non verificato
+## Not verified
 
-- Prova su TV reale: LG OLED55C8PLA (webOS 4.4, Chrome 53), avvio fino alla schermata di benvenuto dopo la correzione del Content-Security-Policy (fatta e verificata sul TV dall'utente). Le altre funzioni sul TV restano da provare (elenco sotto).
-- Il Replay è stato provato contro un server finto: formato degli URL `timeshift` e fuso orario vanno verificati con il proprio provider.
-- Il formato immagine usa `object-fit`: va verificato che il piano video hardware del TV lo rispetti.
-- Il passaggio del `<video>` dall'anteprima al player va verificato sul decoder hardware.
-- IndexedDB (cache M3U) non è attivo nell'ambiente dei test unitari: la logica è provata con un sostituto, l'integrazione nel browser con la sessione end-to-end.
-- Codec sul TV: quali codec accetta MSE (H.265, AC-3, E-AC-3) dipende dal modello; per i canali rifiutati serve che il provider dia l'HLS (`.m3u8`).
-- Sincronizzazione con un progetto Supabase reale: provata con Auth e funzioni equivalenti sul server di test e con lo script SQL su PostgreSQL 16, non sul servizio Supabase. Da verificare: email di conferma di Supabase Auth, invio in background quando webOS sospende o chiude l'app (`visibilitychange`/`pagehide`: una richiesta partita in quel momento può non arrivare; in quel caso parte all'avvio successivo).
-- mpegts.js sul TV: va verificato su webOS 4 (Chromium 53) e 6, con canali HD/FHD (la conversione gira sul thread principale) e con lo stream del proprio provider (download con `fetch`, CORS non applicato alle app installate: da confermare).
-- Playlist M3U molto grandi: la memoria è stata misurata in Chromium desktop con una playlist sintetica di 315.000 voci (154 → 89 MiB); il limite reale del TV dipende dal modello.
-- Tastiera virtuale di webOS: che si chiuda quando il campo perde il focus (comportamento previsto da webOS) va confermato sul TV.
-- Le traduzioni in spagnolo, tedesco, francese, olandese, arabo e albanese non sono state riviste da madrelingua.
-- **Da provare sul TV**:
-  - installazione;
-  - avvio su webOS 4.x e su una versione recente;
-  - riproduzione Live (HLS e TS), VOD e Replay;
-  - anteprima e passaggio al player;
-  - EPG con l'XMLTV del proprio provider;
-  - copie sul TV e ripristino;
-  - sospensione/ripresa (tasto Home del telecomando);
-  - timer di spegnimento fino alla chiusura.
+- Test on a real TV: LG OLED55C8PLA (webOS 4.4, Chrome 53), start-up up to the welcome screen after the Content-Security-Policy fix (made and verified on the TV by the user). The other features still have to be tried on the TV (list below).
+- Replay was tested against a fake server: the format of the `timeshift` URLs and the time zone have to be checked with your own provider.
+- The picture format uses `object-fit`: it has to be checked that the TV's hardware video plane respects it.
+- Handing the `<video>` over from the preview to the player has to be checked on the hardware decoder.
+- IndexedDB (M3U cache) is not available in the unit-test environment: the logic is tested with a stand-in, the browser integration with the end-to-end session.
+- Codecs on the TV: which codecs MSE accepts (H.265, AC-3, E-AC-3) depends on the model; for the refused channels the provider has to offer HLS (`.m3u8`).
+- Sync with a real Supabase project: tested with equivalent Auth and functions on the test server and with the SQL script on PostgreSQL 16, not on the Supabase service. To be checked: Supabase Auth confirmation emails, sending in the background when webOS suspends or closes the app (`visibilitychange`/`pagehide`: a request started at that moment may not arrive; in that case it is sent at the next start).
+- mpegts.js on the TV: to be checked on webOS 4 (Chromium 53) and 6, with HD/FHD channels (the remuxing runs on the main thread) and with your own provider's stream (download with `fetch`; CORS not applied to installed apps: to be confirmed).
+- Very large M3U playlists: memory was measured in desktop Chromium with a synthetic playlist of 315,000 entries (154 → 89 MiB); the real limit of the TV depends on the model.
+- webOS virtual keyboard: that it closes when the field loses the focus (behaviour expected from webOS) has to be confirmed on the TV.
+- The Spanish, German, French, Dutch, Arabic and Albanian translations have not been reviewed by native speakers.
+- **To try on the TV**:
+  - installation;
+  - start-up on webOS 4.x and on a recent version;
+  - Live (HLS and TS), VOD and Replay playback;
+  - preview and switch to the player;
+  - EPG with your own provider's XMLTV;
+  - copies on the TV and restore;
+  - suspend/resume (Home key on the remote);
+  - sleep timer until the app closes.
 
 ## Output
 
