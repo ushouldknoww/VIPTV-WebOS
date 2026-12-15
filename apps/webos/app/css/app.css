@@ -53,7 +53,7 @@
   --heart: #ff6b8b; --warn: #ffcf70; --virtual: #ff8fab; --track: rgba(255, 255, 255, .18);
 }
 
-/* Ardesia: grigio con una punta d'azzurro, mai blu */
+/* Slate: grey with a hint of blue, never blue */
 .theme-slate {
   --bg: #3c4148; --bg-grad: linear-gradient(180deg, #464b53 0%, #363a40 100%);
   --surface: #4a5058; --surface-2: #545a63; --surface-3: #5f666f; --border: #666d76; --shadow: 0 2px 12px rgba(0, 0, 0, .22);
@@ -65,7 +65,7 @@
   --art-a: #555068; --art-b: #454a51; --art-s: #4d5560; --art-text: rgba(255, 255, 255, .42);
   --heart: #ff6b8b; --warn: #ffcf70; --virtual: #ff8fab; --track: rgba(255, 255, 255, .2);
 }
-/* Salvia: grigio verde */
+/* Sage: green grey */
 .theme-sage {
   --bg: #3b423d; --bg-grad: linear-gradient(180deg, #454d47 0%, #353b37 100%);
   --surface: #4a524c; --surface-2: #545d56; --surface-3: #5f6861; --border: #656e67; --shadow: 0 2px 12px rgba(0, 0, 0, .22);
@@ -77,7 +77,7 @@
   --art-a: #545a52; --art-b: #464c47; --art-s: #4e5650; --art-text: rgba(255, 255, 255, .42);
   --heart: #ff6b8b; --warn: #ffcf70; --virtual: #ff8fab; --track: rgba(255, 255, 255, .2);
 }
-/* Moka: marrone caldo */
+/* Mocha: warm brown */
 .theme-mocha {
   --bg: #423a35; --bg-grad: linear-gradient(180deg, #4c433d 0%, #3b3430 100%);
   --surface: #524841; --surface-2: #5c514a; --surface-3: #675b53; --border: #6d6158; --shadow: 0 2px 12px rgba(0, 0, 0, .22);
@@ -89,7 +89,7 @@
   --art-a: #5e5148; --art-b: #4b423c; --art-s: #574b52; --art-text: rgba(255, 255, 255, .42);
   --heart: #ff6b8b; --warn: #ffcf70; --virtual: #ff8fab; --track: rgba(255, 255, 255, .2);
 }
-/* Prugna: grigio violaceo */
+/* Plum: violet grey */
 .theme-plum {
   --bg: #3f3a44; --bg-grad: linear-gradient(180deg, #48424e 0%, #38333d 100%);
   --surface: #4e4755; --surface-2: #58515f; --surface-3: #635b6a; --border: #696170; --shadow: 0 2px 12px rgba(0, 0, 0, .22);
@@ -101,7 +101,7 @@
   --art-a: #5a5068; --art-b: #48424e; --art-s: #514b5c; --art-text: rgba(255, 255, 255, .42);
   --heart: #ff6b8b; --warn: #ffcf70; --virtual: #ff8fab; --track: rgba(255, 255, 255, .2);
 }
-/* Perla: grigio perla chiaro, più morbido di Chiaro */
+/* Pearl: light pearl grey, softer than Light */
 .theme-pearl {
   --bg: #e6e6e4; --bg-grad: linear-gradient(180deg, #f0f0ee 0%, #dfdfdc 100%);
   --surface: #f7f7f5; --surface-2: #efefec; --surface-3: #e2e2de; --border: #d4d4cf; --shadow: 0 2px 12px rgba(29, 30, 32, .08);

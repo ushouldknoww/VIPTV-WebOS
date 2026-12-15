@@ -1,1 +1,1 @@
-playwright>=1.40   # solo per tests/e2e_test.py (poi: playwright install chromium)
+playwright>=1.40   # only for tests/e2e_test.py and tests/ui_test.py (then: playwright install chromium)

@@ -7,7 +7,7 @@ on:
 
 jobs:
   test:
-    name: Test (unit + compatibilità webOS 4)
+    name: Tests (unit + webOS 4 compatibility)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -19,7 +19,7 @@ jobs:
       - run: node tests/compat-check.js
 
   package:
-    name: Pacchetto IPK
+    name: IPK package
     needs: test
     runs-on: ubuntu-latest
     steps:
